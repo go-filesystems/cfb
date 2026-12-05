@@ -81,7 +81,7 @@ jobs:
         with:
           go-version: '1.27.4'
           cache: true
-      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - run: env "$(go -C "${{ github.workspace }}/tools/govulncheck" tool -n golang.org/x/vuln/cmd/govulncheck)" ./...
 
   # Big-endian: every field is little-endian on disk, the opposite of s390x, so
   # this checks the decoding is explicit.
